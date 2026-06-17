@@ -23,16 +23,6 @@ body{
     display:block;
     border:0;
 }
-
-/* 처음 화면에서만 이미지 전체가 클릭 가능하게 보이도록 */
-.preview-mode #newsletter{
-    cursor:pointer;
-}
-
-/* 새창에서는 기본 커서 */
-.full-mode #newsletter{
-    cursor:default;
-}
 </style>
 </head>
 
@@ -49,31 +39,24 @@ body{
 >
 
 <map name="newsletter-map">
-
   <area shape="rect" coords="0,196,587,331" href="https://compa.re.kr/cop/bbs/rnw/selectBoardArticle.do?bbsId=BBSMSTR_DDDDDDDDDDDD&nttId=3949&goMenuNo=1232000" target="_blank">
-
   <area shape="rect" coords="99,920,220,958" href="https://blog.naver.com/texcorps/224305643263" target="_blank">
   <area shape="rect" coords="366,920,487,958" href="https://blog.naver.com/texcorps/224305777861" target="_blank">
-
   <area shape="rect" coords="87,1009,574,1048" href="https://www.soslab.co/board/board.php?bo_table=press&idx=37" target="_blank">
   <area shape="rect" coords="87,1055,574,1095" href="https://kisguard.imweb.me/59" target="_blank">
   <area shape="rect" coords="87,1102,574,1141" href="https://aldaver.co.kr/bbs/board.php?bo_table=sub5_1&wr_id=60" target="_blank">
   <area shape="rect" coords="87,1148,574,1188" href="https://www.mt.co.kr/future/2026/04/27/2026041411294576405" target="_blank">
   <area shape="rect" coords="87,1195,574,1234" href="https://www.mt.co.kr/future/2026/05/12/2026051208410944772" target="_blank">
   <area shape="rect" coords="87,1241,574,1281" href="https://www.rs101.co.kr/boards/32/view?referer=%2Fpages%2Fnews" target="_blank">
-
   <area shape="rect" coords="40,1427,552,1457" href="https://compa.re.kr/cop/bbs/rnw/selectBoardArticle.do?bbsId=BBSMSTR_DDDDDDDDDDDD&nttId=3949&goMenuNo=1232000" target="_blank">
   <area shape="rect" coords="40,1460,552,1489" href="https://www.nnfc.re.kr/bbs/BBSMSTR_000000000002/B000000006016Zl2vB2.do" target="_blank">
   <area shape="rect" coords="40,1493,552,1520" href="https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=021934&ancmPrg=ancmPre" target="_blank">
   <area shape="rect" coords="40,1525,552,1553" href="https://www.nrf.re.kr/biz/notice/view?ac=view&postNo=272832" target="_blank">
   <area shape="rect" coords="40,1557,552,1586" href="https://www.toprnd.or.kr/sub5/gongji_view.asp?smenu=sub5&stitle=subtitle5_4&idx=53" target="_blank">
-
   <area shape="rect" coords="235,1725,352,1766" href="https://docs.google.com/forms/d/e/1FAIpQLSdRnAt2cbrHCMZmQoMPbjDOcSz-B6cBw2VCnwQ8FlOHMZmtmQ/viewform" target="_blank">
-
   <area shape="rect" coords="14,1793,196,1856" href="https://www.compa.re.kr/cmm/rnw/main/mainPage.do" target="_blank">
   <area shape="rect" coords="204,1793,386,1856" href="https://docs.google.com/forms/d/e/1FAIpQLScAcJN2DJX9pIsy7vGj6ojufuE53O_m8nA19nUp5QqANSuTcg/viewform" target="_blank">
   <area shape="rect" coords="394,1793,574,1856" href="https://texcorps.stibee.com/" target="_blank">
-
 </map>
 
 </div>
@@ -83,14 +66,8 @@ const img = document.getElementById('newsletter');
 const areas = document.querySelectorAll('area');
 const originalWidth = 587;
 
-const isFullView =
-    new URLSearchParams(window.location.search).get('full') === '1';
-
-document.body.classList.add(isFullView ? 'full-mode' : 'preview-mode');
-
 areas.forEach(area => {
     area.dataset.coords = area.coords;
-    area.dataset.href = area.href;
 });
 
 function resizeMap(){
@@ -98,38 +75,15 @@ function resizeMap(){
 
     areas.forEach(area => {
         const original = area.dataset.coords.split(',').map(Number);
-
-        const scaled = original.map(v =>
-            Math.round(v * ratio)
-        );
-
+        const scaled = original.map(v => Math.round(v * ratio));
         area.coords = scaled.join(',');
     });
 }
 
 window.addEventListener('load', resizeMap);
 window.addEventListener('resize', resizeMap);
-
-if(!isFullView){
-
-    areas.forEach(area => {
-        area.removeAttribute('href');
-    });
-
-    img.addEventListener('click', function(){
-        window.open(
-            window.location.pathname + '?full=1',
-            '_blank'
-        );
-    });
-
-} else {
-
-    areas.forEach(area => {
-        area.href = area.dataset.href;
-    });
-
-}
+window.addEventListener('orientationchange', resizeMap);
+img.addEventListener('load', resizeMap);
 </script>
 
 </body>
